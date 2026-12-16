@@ -80,7 +80,7 @@ export function toolsFor(remote: boolean, tier: string = "full") {
 export function createServer(opts: { remote: boolean; tier?: Tier | string }): Server {
   const remote = opts.remote;
   const server = new Server(
-    { name: "scala-ai-os", version: "1.0.0" },
+    { name: "scala-ai-os", version: "1.1.0" },
     { capabilities: remote ? { tools: {} } : { tools: {}, resources: {}, prompts: {} } }
   );
 

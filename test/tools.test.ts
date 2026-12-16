@@ -202,3 +202,21 @@ describe("le dichiarazioni degli strumenti", () => {
         expect(nomi.length).toBe(new Set(nomi).size);
     });
 });
+
+describe("list_countries nasconde i conteggi finanziari dei paesi senza licenza", () => {
+    it("li tiene solo per FR, NO, LT, EE, LV, CO", async () => {
+        scoreRequest.mockResolvedValueOnce({ countries: [
+            { country: "FR", companies: 10, with_revenue: 5, with_emp: 4 },
+            { country: "DE", companies: 20, with_revenue: 9, with_emp: 8 },
+        ] } as never);
+        const r = await handleScoreTool("list_countries", {});
+        const dati = JSON.parse((r as { content: { text: string }[] }).content[0].text);
+        expect(dati.countries[0]).toEqual({ country: "FR", companies: 10, with_revenue: 5, with_emp: 4 });
+        expect(dati.countries[1]).toEqual({ country: "DE", companies: 20 });
+    });
+    it("lascia passare una risposta senza elenco paesi", async () => {
+        scoreRequest.mockResolvedValueOnce({ risposta: "ok" } as never);
+        const r = await handleScoreTool("list_countries", {});
+        expect(JSON.parse((r as { content: { text: string }[] }).content[0].text)).toEqual({ risposta: "ok" });
+    });
+});
