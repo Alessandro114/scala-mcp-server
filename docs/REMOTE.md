@@ -26,7 +26,7 @@ chiamare un tool fuori livello risponde `Unknown tool`. Il backend applica comun
 | `full` | Growth, Scale, Enterprise (`MCP_OAUTH_MIN_PLAN`, default `growth`) | i 14 qui sotto |
 | nessuno | free, scaduti, annullati | consenso rifiutato |
 
-SOLO SARA e' respinto al consenso finche' non esiste il livello `sara`. Il livello si ricalcola a ogni refresh (token di accesso: 1 ora). Rilascio: backend per primo; un `whoami` senza livello
+OKTAVUS e' respinto al consenso finche' non esiste il livello `sara`. Il livello si ricalcola a ogni refresh (token di accesso: 1 ora). Rilascio: backend per primo; un `whoami` senza livello
 (backend vecchio) fa rispondere 503 a questo server, mai un livello inventato.
 
 ## Tool del livello `full` (14, tutti `readOnlyHint`)
