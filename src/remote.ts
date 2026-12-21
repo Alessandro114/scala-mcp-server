@@ -6,6 +6,7 @@
 //   viene inoltrato al backend come X-API-Key: autenticazione, rate limit, RLS e scope
 //   restano quelli del backend. Nessuna credenziale viene mai letta dall'ambiente.
 // - v1: SOLO tool di lettura (annotations.ts). Niente resources/prompts.
+// - Porta pubblica senza login (/public/mcp, /llms.txt, /openapi.json, /v1/*, favicon): src/public/.
 // - Pubblicazione: nginx su mcp.get-scala.com -> questo processo (127.0.0.1:PORT).
 //   /.well-known/oauth-authorization-server, /register, /authorize, /token, /revoke
 //   vanno al backend (docs/MCP-REMOTE-OAUTH.md nel repo del backend).
@@ -22,6 +23,7 @@ if (process.env.MCP_REMOTE !== "1") {
 
 const { conCredenziale, identitaRateLimit } = await import("./api.js");
 const { createServer } = await import("./server.js");
+const { handlePublic } = await import("./public/http.js");
 
 
 const PORT = parseInt(process.env.PORT || "3030", 10);
@@ -176,6 +178,9 @@ export const httpServer = http.createServer(async (req, res) => {
         bearer_methods_supported: ["header"],
       }, { "Cache-Control": "public, max-age=300" });
     }
+
+    // Porta pubblica (nessun login, sola lettura, limite per IP): src/public/http.ts. /mcp resta com'era.
+    if (await handlePublic(req, res, url, ipClient(req), PUBLIC_URL, leggiCorpo)) return;
 
     if (url.pathname !== "/mcp") return json(res, 404, { error: "not_found" });
 
