@@ -1,13 +1,12 @@
 # Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
 
 name: scala-mcp-server
-displayName: "S.C.A.L.A. AI OS — Business Operating System"
+displayName: "S.C.A.L.A. AI OS"
 description: >-
-  Run your entire business from Claude. S.C.A.L.A. is an enterprise AI
-  operating system with CRM, invoicing, bookings, SARA AI assistant (WhatsApp,
-  email, voice), workflow automation, and 20 industry-specific vertical modules
-  (restaurants, real estate, agencies, car dealerships, and more). Includes
-  company intelligence database (financials only FR NO LT EE LV CO) for search, enrichment, and due diligence.
+  MCP server for S.C.A.L.A. AI OS: CRM, invoicing, bookings, the SARA
+  assistant, workflow automation and industry vertical modules, plus the Score
+  company database (financial fields only for FR, NO, LT, EE, LV, CO).
+  Tools that create or change data are marked as such; confirm before use.
 version: 1.1.0
 author: "Alessandro Binda <ale@get-scala.com>"
 license: MIT

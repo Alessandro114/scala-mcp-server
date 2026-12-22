@@ -301,6 +301,22 @@ The server includes 5 pre-built skills for Claude Code (in `skills/`):
 | `/scala:prospect-research` | Pre-meeting company deep dive + talking points |
 | `/scala:invoice-chase` | Overdue invoices grouped 30/60/90+ days + send reminders |
 
+## Public gateway (no sign-in)
+
+A read-only MCP endpoint with product information, list prices and documentation search. No account, no API key, rate-limited per IP.
+
+```bash
+claude mcp add --transport http scala-gateway https://mcp.get-scala.com/public/mcp
+```
+
+Any client that takes a remote URL:
+
+```json
+{ "mcpServers": { "scala-gateway": { "url": "https://mcp.get-scala.com/public/mcp" } } }
+```
+
+Also served without sign-in: `https://mcp.get-scala.com/llms.txt`, `/openapi.json` and `/v1/*` (REST). The authenticated connector (`/mcp`, OAuth, read-only) is separate. See `docs/GATEWAY.md`.
+
 ## Remote server (Claude connector)
 
 Besides the stdio server above (`npx scala-mcp-server`, one user per process, key from `SCALA_API_KEY`, all 31 tools), this repository also ships a **remote, read-only** MCP server: Streamable HTTP, OAuth 2.0 + PKCE handled by the S.C.A.L.A. backend, 14 read-only tools, no resources or prompts. It is the same code started with `MCP_REMOTE=1` (`npm run start:remote`, image built from `Dockerfile.remote`). In remote mode no credential is ever read from the environment: every request carries its own token.
