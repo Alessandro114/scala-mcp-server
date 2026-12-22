@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (hub work, 2026-12-21)
+- Gateway public door: `/public/mcp` (no login, read-only), `/llms.txt`, `/openapi.json`, `/v1/*`, favicon. The authenticated `/mcp` is unchanged.
+- Honest annotations for write tools (`idempotentHint`, additive creates are not destructive, `invoice_send`/`workflow_run` are open-world); reads unchanged.
+- Knowledge tier mechanism (nothing published yet).
+
 ## Unreleased (proposta 1.2.0, dopo il merge)
 - Server remoto (trasporto HTTP) accanto allo stdio; `destructiveHint=false` esplicito sui 14 strumenti di lettura.
 - Descrizioni degli strumenti allineate alle risposte vere; limite risposta 40.000 caratteri con elenco ridotto dichiarato.

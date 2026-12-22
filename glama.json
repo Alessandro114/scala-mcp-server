@@ -1,8 +1,8 @@
 {
   "$schema": "https://glama.ai/schemas/glama.json",
   "name": "scala-mcp-server",
-  "display_name": "S.C.A.L.A. AI OS — Business Operating System for Claude",
-  "description": "Run your entire business from Claude. CRM, invoicing, bookings, SARA AI assistant (WhatsApp/email/voice), workflow automation, 20 industry verticals, and company intelligence database (financials only FR NO LT EE LV CO). The enterprise AI operating system that replaces SAP, Salesforce, and ServiceNow — at a fraction of the cost.",
+  "display_name": "S.C.A.L.A. AI OS",
+  "description": "MCP server for S.C.A.L.A. AI OS: CRM, invoicing, bookings, SARA assistant, workflows and vertical modules, plus the Score company database (financial fields only for FR, NO, LT, EE, LV, CO). Local stdio with API key. A read-only remote connector with OAuth is available at https://mcp.get-scala.com/mcp and a public no-login gateway at https://mcp.get-scala.com/public/mcp.",
   "icon": "https://get-scala.com/scala-logo.svg",
   "author": {
     "name": "Alessandro Binda",
@@ -21,7 +21,6 @@
     "company-data",
     "business-intelligence",
     "data-enrichment",
-    "enterprise",
     "saas",
     "automation",
     "workflows",
@@ -40,37 +39,130 @@
     "automation"
   ],
   "tools": [
-    { "name": "search_companies", "description": "Search companies by name or tax/VAT id; financials only FR NO LT EE LV CO" },
-    { "name": "lookup_company", "description": "Full company profile by id (revenue_type reported|estimated; keep data_licences attribution)" },
-    { "name": "list_countries", "description": "List countries available in the Score database" },
-    { "name": "check_credits", "description": "Check API credits and plan" },
-    { "name": "crm_list_contacts", "description": "List and search CRM contacts" },
-    { "name": "crm_create_contact", "description": "Create a CRM contact" },
-    { "name": "crm_update_contact", "description": "Update a CRM contact" },
-    { "name": "crm_pipeline", "description": "View sales pipeline" },
-    { "name": "crm_contact_timeline", "description": "Contact activity timeline" },
-    { "name": "booking_get_slots", "description": "Get available booking slots" },
-    { "name": "booking_create", "description": "Create a booking" },
-    { "name": "booking_cancel", "description": "Cancel a booking" },
-    { "name": "invoice_list", "description": "List invoices" },
-    { "name": "invoice_create", "description": "Create an invoice" },
-    { "name": "invoice_send", "description": "Send invoice by email" },
-    { "name": "invoice_get_pdf", "description": "Get invoice PDF" },
-    { "name": "sara_chat", "description": "Chat with SARA AI assistant" },
-    { "name": "sara_conversations", "description": "List SARA conversations" },
-    { "name": "sara_insights", "description": "AI business insights" },
-    { "name": "sara_alerts", "description": "Business alerts" },
-    { "name": "sara_proactive", "description": "Proactive AI suggestions" },
-    { "name": "finance_summary", "description": "Financial overview" },
-    { "name": "finance_health_score", "description": "Business health score" },
-    { "name": "finance_cash_flow", "description": "Cash flow analysis" },
-    { "name": "vertical_kpis", "description": "Vertical-specific KPIs (20 industries)" },
-    { "name": "vertical_list_data", "description": "List records from any vertical" },
-    { "name": "vertical_create_record", "description": "Create record in any vertical" },
-    { "name": "vertical_access", "description": "Check active vertical modules" },
-    { "name": "workflow_list", "description": "List automation workflows" },
-    { "name": "workflow_run", "description": "Execute a workflow" },
-    { "name": "workflow_stats", "description": "Workflow statistics" }
+    {
+      "name": "search_companies",
+      "description": "Search companies by name or tax/VAT id; financials only FR NO LT EE LV CO"
+    },
+    {
+      "name": "lookup_company",
+      "description": "Full company profile by id (revenue_type reported|estimated; keep data_licences attribution)"
+    },
+    {
+      "name": "list_countries",
+      "description": "List countries available in the Score database"
+    },
+    {
+      "name": "check_credits",
+      "description": "Check API credits and plan"
+    },
+    {
+      "name": "crm_list_contacts",
+      "description": "List and search CRM contacts"
+    },
+    {
+      "name": "crm_create_contact",
+      "description": "Create a CRM contact"
+    },
+    {
+      "name": "crm_update_contact",
+      "description": "Update a CRM contact"
+    },
+    {
+      "name": "crm_pipeline",
+      "description": "View sales pipeline"
+    },
+    {
+      "name": "crm_contact_timeline",
+      "description": "Contact activity timeline"
+    },
+    {
+      "name": "booking_get_slots",
+      "description": "Get available booking slots"
+    },
+    {
+      "name": "booking_create",
+      "description": "Create a booking"
+    },
+    {
+      "name": "booking_cancel",
+      "description": "Cancel a booking"
+    },
+    {
+      "name": "invoice_list",
+      "description": "List invoices"
+    },
+    {
+      "name": "invoice_create",
+      "description": "Create an invoice"
+    },
+    {
+      "name": "invoice_send",
+      "description": "Send invoice by email"
+    },
+    {
+      "name": "invoice_get_pdf",
+      "description": "Get invoice PDF"
+    },
+    {
+      "name": "sara_chat",
+      "description": "Chat with SARA AI assistant"
+    },
+    {
+      "name": "sara_conversations",
+      "description": "List SARA conversations"
+    },
+    {
+      "name": "sara_insights",
+      "description": "AI business insights"
+    },
+    {
+      "name": "sara_alerts",
+      "description": "Business alerts"
+    },
+    {
+      "name": "sara_proactive",
+      "description": "Proactive AI suggestions"
+    },
+    {
+      "name": "finance_summary",
+      "description": "Financial overview"
+    },
+    {
+      "name": "finance_health_score",
+      "description": "Business health score"
+    },
+    {
+      "name": "finance_cash_flow",
+      "description": "Cash flow analysis"
+    },
+    {
+      "name": "vertical_kpis",
+      "description": "Vertical-specific KPIs (20 industries)"
+    },
+    {
+      "name": "vertical_list_data",
+      "description": "List records from any vertical"
+    },
+    {
+      "name": "vertical_create_record",
+      "description": "Create record in any vertical"
+    },
+    {
+      "name": "vertical_access",
+      "description": "Check active vertical modules"
+    },
+    {
+      "name": "workflow_list",
+      "description": "List automation workflows"
+    },
+    {
+      "name": "workflow_run",
+      "description": "Execute a workflow"
+    },
+    {
+      "name": "workflow_stats",
+      "description": "Workflow statistics"
+    }
   ],
   "pricing": {
     "type": "freemium",
@@ -82,5 +174,8 @@
     "env": {
       "SCALA_API_KEY": "Your API key from https://app.get-scala.com"
     }
-  }
+  },
+  "maintainers": [
+    "Alessandro114"
+  ]
 }

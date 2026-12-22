@@ -45,17 +45,26 @@ export function isReadOnly(name: string): boolean {
   return FULL_TIER_TOOLS.has(name) || SCORE_READ_TOOLS.has(name) || OTHER_READ_TOOLS.has(name);
 }
 
-/** Aggiunge title e hint a ogni tool. */
+/** Scritture che solo AGGIUNGONO (non sovrascrivono ne' cancellano): destructiveHint=false, ma non sono letture. */
+const ADDITIVE_WRITES = new Set(["crm_create_contact", "booking_create", "invoice_create", "vertical_create_record", "sara_chat"]);
+/** Tool che toccano terze parti fuori dal sistema (mail a un cliente, avvio di workflow con effetti esterni): openWorldHint=true. */
+const OPEN_WORLD = new Set(["invoice_send", "workflow_run"]);
+
+/**
+ * Aggiunge title e hint a ogni tool. Onesti: le letture sono readOnly e idempotenti; le scritture NON sono mai readOnly;
+ * destructiveHint=true solo dove si puo' sovrascrivere o annullare (update, cancel, send, run), false per le sole creazioni.
+ */
 export function withAnnotations<T extends Tool>(tools: T[]): (T & { title: string; annotations: Record<string, unknown> })[] {
   return tools.map((t) => {
     const title = TITLES[t.name] ?? t.name;
     const readOnly = isReadOnly(t.name);
+    const openWorldHint = OPEN_WORLD.has(t.name);
     return {
       ...t,
       title,
       annotations: readOnly
-        ? { title, readOnlyHint: true, destructiveHint: false, openWorldHint: false }
-        : { title, readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+        ? { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint }
+        : { title, readOnlyHint: false, destructiveHint: !ADDITIVE_WRITES.has(t.name), idempotentHint: false, openWorldHint },
     };
   });
 }
