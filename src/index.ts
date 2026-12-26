@@ -2,6 +2,7 @@
 
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { pathToFileURL } from "node:url";
+import { realpathSync } from "node:fs";
 import { apiRequest } from "./api.js";
 import { createServer, routeTool } from "./server.js";
 
@@ -34,7 +35,8 @@ async function main() {
 // che e il motivo per cui la logica di smistamento non era verificabile.
 const eseguitoDirettamente =
   process.argv[1] !== undefined &&
-  import.meta.url === pathToFileURL(process.argv[1]).href;
+  // npm/npx avviano il bin tramite un symlink: va confrontato il percorso reale.
+  import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
 
 if (eseguitoDirettamente) {
   main().catch((err) => {
