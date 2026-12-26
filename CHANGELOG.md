@@ -8,6 +8,7 @@
 - Knowledge tier mechanism (nothing published yet).
 
 ### Since 1.1.0
+- Fix: il bin `scala-mcp` (npx, symlink) usciva subito senza avviare il server.
 - Server remoto (trasporto HTTP) accanto allo stdio; `destructiveHint=false` esplicito sui 14 strumenti di lettura.
 - Descrizioni degli strumenti allineate alle risposte vere; limite risposta 40.000 caratteri con elenco ridotto dichiarato.
 - `sara_*`: la descrizione non promette piu l'accesso a "tutto il workspace".
