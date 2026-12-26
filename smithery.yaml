@@ -7,7 +7,7 @@ description: >-
   assistant, workflow automation and industry vertical modules, plus the Score
   company database (financial fields only for FR, NO, LT, EE, LV, CO).
   Tools that create or change data are marked as such; confirm before use.
-version: 1.1.0
+version: 1.2.0
 author: "Alessandro Binda <ale@get-scala.com>"
 license: MIT
 repository: https://github.com/Alessandro114/scala-mcp-server
