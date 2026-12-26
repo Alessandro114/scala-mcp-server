@@ -90,7 +90,7 @@ describe.skipIf(!costruito)("l eseguibile pubblicato", () => {
     it("avvisa sullo stderr quando manca la chiave, senza morire", async () => {
         // Lo stderr e il canale giusto: sullo stdout ci passa il protocollo, e
         // una riga di avviso li dentro romperebbe il client.
-        const p = spawn(process.execPath, [eseguibile], {
+        const p = spawn(process.execPath, [ESEGUIBILE], {
             stdio: ["pipe", "pipe", "pipe"],
             env: { ...process.env, SCALA_API_KEY: "" },
         });
