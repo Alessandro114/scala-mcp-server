@@ -17,6 +17,7 @@
   <a href="https://github.com/Alessandro114/scala-mcp-server/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Alessandro114/scala-mcp-server" alt="License"></a>
   <a href="https://smithery.ai/server/Alessandro114/scala-mcp-server"><img src="https://smithery.ai/badge/Alessandro114/scala-mcp-server" alt="Smithery"></a>
   <a href="https://glama.ai/mcp/servers/Alessandro114/scala-mcp-server"><img src="https://glama.ai/mcp/servers/Alessandro114/scala-mcp-server/badges/score.svg" alt="Glama Score"></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-alessandro114-scala-mcp-server-4e09089e"><img src="https://mcp-index.tensorblock.co/v1/servers/github-alessandro114-scala-mcp-server-4e09089e/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 ---
