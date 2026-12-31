@@ -362,7 +362,7 @@ One ecosystem for running a small business with AI: SARA answers customers, Scor
 | Look up companies from your AI assistant | [score-mcp-quickstart](https://github.com/Alessandro114/score-mcp-quickstart) |
 | Use your S.C.A.L.A. account from your AI assistant | [scala-mcp-server](https://github.com/Alessandro114/scala-mcp-server) |
 
-Everything else: [get-scala.com](https://get-scala.com)
+Everything else: [get-scala.com](https://get-scala.com). Measured cases on running a company with AI, by email: [The Automated Company](https://get-scala.com/en/newsletter?utm_source=github&utm_medium=readme&utm_campaign=scala-mcp-server) (free).
 
 ## License
 
