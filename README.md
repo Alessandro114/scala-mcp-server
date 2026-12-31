@@ -23,6 +23,22 @@
 
 An [MCP server](https://modelcontextprotocol.io) that turns Claude into a full business operating system. Manage your CRM, send invoices, book appointments, chat with your AI assistant, run workflows, and look up company records worldwide — all without leaving your AI conversation.
 
+## Connect in 1 minute
+
+**1. No account, no key** (products, prices, docs search):
+
+```bash
+claude mcp add --transport http scala-gateway https://mcp.get-scala.com/public/mcp
+```
+
+**2. Company data** (free key, 50 calls a month: https://score.get-scala.com/builders):
+
+```bash
+claude mcp add score -e SCORE_API_KEY=your-key -- npx -y score-mcp-quickstart
+```
+
+**3. Your S.C.A.L.A. account, read-only** (sign in with your account): add `https://mcp.get-scala.com/mcp` as a custom connector. [Details](docs/claude-connector.md).
+
 ## Quick Start
 
 ```bash
@@ -333,6 +349,20 @@ npm install
 npm run dev    # Run with tsx (hot reload)
 npm run build  # Compile TypeScript
 ```
+
+## Part of the S.C.A.L.A. ecosystem
+
+One ecosystem for running a small business with AI: SARA answers customers, Score tells you who a company is, and the MCP servers let your AI assistant use them.
+
+| If you want to | Use |
+|---|---|
+| Self-host an AI agent on WhatsApp | [SARA](https://github.com/Alessandro114/sara) (this is open source) |
+| A hosted WhatsApp assistant for sole traders | [OKTAVUS](https://oktavus.app) |
+| Look up a company | [Score](https://score.get-scala.com) |
+| Look up companies from your AI assistant | [score-mcp-quickstart](https://github.com/Alessandro114/score-mcp-quickstart) |
+| Use your S.C.A.L.A. account from your AI assistant | [scala-mcp-server](https://github.com/Alessandro114/scala-mcp-server) |
+
+Everything else: [get-scala.com](https://get-scala.com)
 
 ## License
 
