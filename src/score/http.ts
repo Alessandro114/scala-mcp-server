@@ -63,7 +63,7 @@ export function bucketOf(ip: string): string {
   const h = head ? head.split(":") : [];
   const t = tail ? tail.split(":") : [];
   const full = tail === undefined ? h : [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t];
-  return full.slice(0, 4).map((x) => parseInt(x || "0", 16).toString(16)).join(":") + "::/64";
+  return full.slice(0, 4).map((x) => parseInt(x, 16).toString(16)).join(":") + "::/64";
 }
 
 // Un codice fiscale o una partita IVA: senza chiave non si cerca (a monte diventerebbe una ricerca per codice).
@@ -130,7 +130,7 @@ export function fromDomain(domain: string): string {
   const parts = host.split(".");
   if (parts.length < 2) return "";
   const i = parts.length > 2 && /^(co|com|org|net|ac)$/.test(parts[parts.length - 2]) ? parts.length - 3 : parts.length - 2;
-  return parts[i] ?? "";
+  return parts[i]!;
 }
 
 export async function callScoreTool(name: string, a: Row, key: string | undefined, ip: string) {
@@ -197,7 +197,7 @@ function reply(res: http.ServerResponse, status: number, body: unknown, extra: R
 
 // L'indirizzo per i limiti: X-Real-IP lo sovrascrive nginx; X-Forwarded-For e cf-connecting-ip li puo' scrivere il client.
 function clientIp(req: http.IncomingMessage): string {
-  const s = req.socket.remoteAddress || "?";
+  const s = String(req.socket.remoteAddress);
   const x = req.headers["x-real-ip"];
   return /^(::1|(::ffff:)?127\.0\.0\.1)$/.test(s) && typeof x === "string" && x ? x.slice(0, 64) : s;
 }
