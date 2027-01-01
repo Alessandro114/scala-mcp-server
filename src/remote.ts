@@ -24,6 +24,7 @@ if (process.env.MCP_REMOTE !== "1") {
 const { conCredenziale, identitaRateLimit } = await import("./api.js");
 const { createServer } = await import("./server.js");
 const { handlePublic } = await import("./public/http.js");
+const { handleScore } = await import("./score/http.js");
 
 
 const PORT = parseInt(process.env.PORT || "3030", 10);
@@ -178,6 +179,9 @@ export const httpServer = http.createServer(async (req, res) => {
         bearer_methods_supported: ["header"],
       }, { "Cache-Control": "public, max-age=300" });
     }
+
+    // MCP di Score: pubblico in sola lettura, chiave Score facoltativa (src/score/http.ts).
+    if (await handleScore(req, res, url, leggiCorpo)) return;
 
     // Porta pubblica (nessun login, sola lettura, limite per IP): src/public/http.ts. /mcp resta com'era.
     if (await handlePublic(req, res, url, ipClient(req), PUBLIC_URL, leggiCorpo)) return;
