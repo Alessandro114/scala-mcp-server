@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Alessandro114/scala-score",
+  "title": "S.C.A.L.A. Score",
+  "description": "Company search by name or domain from public registries. No key needed to search.",
+  "repository": { "url": "https://github.com/Alessandro114/scala-mcp-server", "source": "github" },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.get-scala.com/score/mcp",
+      "headers": [{ "name": "X-API-Key", "description": "Score API key (optional; needed for figures)", "isRequired": false, "isSecret": true }]
+    }
+  ]
+}
